@@ -6,36 +6,40 @@
 <title>Vixxon Kalema - Music Beyond Borders</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#001a4d;color:#fff;padding-bottom:95px}
-a{color:#fff;text-decoration:none}
+body{background:#001a4d;color:#fff;padding-bottom:90px}
 .top{background:#000;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:3px solid #ffd700;position:sticky;top:0;z-index:99}
 .logo{color:#ffd700;font-weight:900;line-height:1.1}
 .logo small{color:#fff;letter-spacing:2px;font-size:10px}
 .fan{background:#ffd700;color:#000;padding:12px 20px;border-radius:25px;font-weight:900;border:none}
-.hero{background:radial-gradient(circle at 50% 25%,#00a2ff,#0033aa 50%,#000b33);text-align:center;padding:45px 18px}
-.welcome{font-family:cursive;font-size:32px}
-h1{font-size:64px;line-height:.95;color:#ffd700;text-shadow:4px 4px #000}
-.sub{letter-spacing:3px;font-weight:900;margin:12px}
-.ribbon{background:#ffd700;color:#000;font-weight:1000;font-size:24px;padding:10px;transform:rotate(-2deg);margin:18px auto;max-width:520px}
-.tag{font-family:cursive;font-size:27px}
-section{padding:28px 18px;border-top:1px solid #00cfff}
-h2{color:#ffd700;margin-bottom:8px}
-p{color:#dbeafe;margin-bottom:15px}
-.upload{display:block;background:#000b33;border:2px dashed #ffd700;border-radius:18px;padding:25px;text-align:center;font-weight:900;cursor:pointer;margin:15px 0}
+.page{display:none;padding:28px 18px;min-height:80vh}
+.page.active{display:block}
+#home{padding:0}
+.hero{min-height:82vh;background:radial-gradient(circle at 50% 25%,#00a2ff,#0033aa 50%,#000b33);background-size:cover;background-position:center;text-align:center;padding:55px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.welcome{font-family:cursive;font-size:34px;text-shadow:2px 2px #000}
+h1{font-size:66px;line-height:.95;color:#ffd700;text-shadow:4px 4px #000}
+.sub{letter-spacing:3px;font-weight:900;margin:12px;text-shadow:2px 2px #000}
+.ribbon{background:#ffd700;color:#000;font-weight:1000;font-size:24px;padding:10px;transform:rotate(-2deg);margin:18px auto;width:100%;max-width:520px}
+.tag{font-family:cursive;font-size:28px;text-shadow:2px 2px #000}
+h2{color:#ffd700;margin-bottom:8px;font-size:30px}
+p{color:#dbeafe;margin-bottom:15px;line-height:1.5}
+.upload{display:block;background:#000b33;border:2px dashed #ffd700;border-radius:18px;padding:25px;text-align:center;font-weight:900;cursor:pointer;margin:15px 0;width:100%}
+.hero .upload{background:rgba(0,0,0,.65);max-width:420px}
 input[type=file]{display:none}
 audio,video{width:100%;margin-top:15px;border-radius:15px;background:#000}
 textarea,input[type=text],input[type=number]{width:100%;padding:15px;border-radius:15px;border:1px solid #00cfff;background:#000b33;color:#fff;margin:10px 0;font-size:16px}
-textarea{min-height:180px}
+textarea{min-height:200px}
 .btn{background:#ffd700;color:#000;padding:13px 28px;border-radius:30px;font-weight:900;border:none;display:inline-block;margin:8px 0;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin-top:15px}
-.item{background:#000b33;border:1px solid #00cfff;border-radius:18px;padding:15px;text-align:center}
-.item img{width:100%;height:180px;object-fit:cover;border-radius:12px}
+.item{background:#000b33;border:1px solid #00cfff;border-radius:18px;padding:12px;text-align:center}
+.item img{width:100%;height:220px;object-fit:cover;border-radius:12px}
 .price{color:#ffd700;font-weight:900;font-size:20px}
-.bottombar{position:fixed;left:0;right:0;bottom:0;background:#000;border-top:3px solid #ffd700;display:grid;grid-template-columns:repeat(6,1fr);z-index:100}
-.bottombar a{text-align:center;padding:10px 2px;font-size:12px;font-weight:900}
-.bottombar a span{display:block;font-size:22px}
-.bottombar a:hover{background:#ffd700;color:#000}
-footer{text-align:center;padding:25px;color:#ffd700;font-weight:900;background:#000}
+.profile{width:190px;height:190px;border-radius:50%;object-fit:cover;border:4px solid #ffd700;display:none;margin:18px auto;background:#000}
+.center{text-align:center}
+.saved{white-space:pre-wrap;background:#000b33;border:1px solid #00cfff;border-radius:15px;padding:18px;margin-top:15px;line-height:1.6}
+.bottombar{position:fixed;left:0;right:0;bottom:0;background:#000;border-top:3px solid #ffd700;display:flex;overflow-x:auto;z-index:100}
+.bottombar button{flex:1;min-width:72px;background:none;border:none;color:#fff;text-align:center;padding:9px 2px;font-size:12px;font-weight:900;cursor:pointer}
+.bottombar button span{display:block;font-size:23px}
+.bottombar button.active{background:#ffd700;color:#000}
 </style>
 </head>
 <body>
@@ -45,17 +49,24 @@ footer{text-align:center;padding:25px;color:#ffd700;font-weight:900;background:#
 <button class="fan">👥 FAN ZONE</button>
 </header>
 
-<div class="hero" id="home">
+<!-- HOME PAGE ONLY -->
+<section class="page active" id="home">
+<div class="hero" id="hero">
 <div class="welcome">Welcome to my World</div>
 <h1>VIXXON<br>KALEMA</h1>
 <div class="sub">SINGER • SONGWRITER • BEAT MAKER</div>
 <div class="ribbon">MUSIC BEYOND BORDERS</div>
 <div class="tag">~ Bugiri to the World ~</div>
+<label class="upload">⬆ UPLOAD MY PHOTO AS BACKGROUND
+<input type="file" accept="image/*" onchange="loadBackground(event)">
+</label>
 </div>
+</section>
 
-<section id="audio">
-<h2>🎵 Upload Audio</h2>
-<p>Choose an MP3 from your phone to play it here.</p>
+<!-- AUDIO PAGE ONLY -->
+<section class="page" id="audio">
+<h2>🎵 Audio</h2>
+<p>Upload and play your audio here only.</p>
 <label class="upload">⬆ UPLOAD AUDIO
 <input type="file" accept="audio/*" onchange="loadAudio(event)">
 </label>
@@ -63,9 +74,10 @@ footer{text-align:center;padding:25px;color:#ffd700;font-weight:900;background:#
 <audio id="audioPlayer" controls></audio>
 </section>
 
-<section id="video">
-<h2>🎬 Upload Video</h2>
-<p>Choose a video from your phone to watch it here.</p>
+<!-- VIDEO PAGE ONLY -->
+<section class="page" id="video">
+<h2>🎬 Video</h2>
+<p>Upload and watch your video here only.</p>
 <label class="upload">⬆ UPLOAD VIDEO
 <input type="file" accept="video/*" onchange="loadVideo(event)">
 </label>
@@ -73,55 +85,76 @@ footer{text-align:center;padding:25px;color:#ffd700;font-weight:900;background:#
 <video id="videoPlayer" controls></video>
 </section>
 
-<section id="lyrics">
+<!-- LYRICS PAGE ONLY -->
+<section class="page" id="lyrics">
 <h2>📝 Lyrics</h2>
-<p>Type or paste your lyrics, then save.</p>
+<p>Write your lyrics here only.</p>
 <input type="text" id="lyricTitle" placeholder="Song title">
 <textarea id="lyricText" placeholder="Paste lyrics here..."></textarea>
-<button class="btn" onclick="saveText('lyrics')">Save Lyrics</button>
-<div id="savedLyrics"></div>
+<button class="btn" onclick="saveLyrics()">Save Lyrics</button>
+<div class="saved" id="savedLyrics"></div>
 </section>
 
-<section id="bio">
-<h2>👑 Bio</h2>
-<p>Write your artist bio or song bio, then save.</p>
-<textarea id="bioText" placeholder="Write bio here..."></textarea>
-<button class="btn" onclick="saveText('bio')">Save Bio</button>
-<div id="savedBio"></div>
+<!-- ABOUT ME PAGE ONLY -->
+<section class="page center" id="about">
+<h2>👑 About Me</h2>
+<p>Upload your profile photo and write about yourself here only.</p>
+<img class="profile" id="profilePhoto" alt="Vixxon Kalema profile photo">
+<label class="upload">⬆ UPLOAD PROFILE PHOTO
+<input type="file" accept="image/*" onchange="loadProfile(event)">
+</label>
+<textarea id="aboutText" placeholder="Write about Vixxon Kalema here..."></textarea>
+<button class="btn" onclick="saveAbout()">Save About Me</button>
+<div class="saved" id="savedAbout"></div>
 </section>
 
-<section id="merch">
-<h2>👕 My Merch</h2>
-<p>Upload merch photo, write name and price.</p>
+<!-- STYLE PAGE ONLY -->
+<section class="page" id="style">
+<h2>📸 Style</h2>
+<p>Upload your style photos here only. You can select many photos.</p>
+<label class="upload">⬆ UPLOAD STYLE PHOTOS
+<input type="file" accept="image/*" multiple onchange="loadStyle(event)">
+</label>
+<div class="grid" id="styleList"></div>
+</section>
+
+<!-- MERCH PAGE ONLY -->
+<section class="page" id="merch">
+<h2>👕 Merch</h2>
+<p>Upload merch photo, name and price here only.</p>
 <label class="upload">⬆ UPLOAD MERCH PHOTO
 <input type="file" accept="image/*" onchange="loadMerch(event)">
 </label>
-<input type="text" id="merchName" placeholder="Merch name, example: T-Shirt">
+<input type="text" id="merchName" placeholder="Merch name">
 <input type="number" id="merchPrice" placeholder="Price in UGX">
 <button class="btn" onclick="addMerch()">Add Merch</button>
 <div class="grid" id="merchList"></div>
 </section>
 
-<section id="bookings">
-<h2>📅 Bookings</h2>
-<p>Book Vixxon Kalema for shows and events.</p>
-<!-- REPLACE # WITH YOUR WHATSAPP LINK -->
-<a class="btn" href="#">Book on WhatsApp</a>
-</section>
-
-<footer>👑 VIXXON KALEMA - BUGIRI TO THE WORLD</footer>
-
 <nav class="bottombar">
-<a href="#home"><span>🏠</span>Home</a>
-<a href="#audio"><span>🎵</span>Audio</a>
-<a href="#video"><span>🎬</span>Video</a>
-<a href="#lyrics"><span>📝</span>Lyrics</a>
-<a href="#bio"><span>👑</span>Bio</a>
-<a href="#merch"><span>👕</span>Merch</a>
+<button class="active" onclick="showPage('home',this)"><span>🏠</span>Home</button>
+<button onclick="showPage('audio',this)"><span>🎵</span>Audio</button>
+<button onclick="showPage('video',this)"><span>🎬</span>Video</button>
+<button onclick="showPage('lyrics',this)"><span>📝</span>Lyrics</button>
+<button onclick="showPage('about',this)"><span>👑</span>About Me</button>
+<button onclick="showPage('style',this)"><span>📸</span>Style</button>
+<button onclick="showPage('merch',this)"><span>👕</span>Merch</button>
 </nav>
 
 <script>
 let merchImage="";
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.bottombar button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+function loadBackground(e){
+  const file=e.target.files[0]; if(!file)return;
+  document.getElementById('hero').style.backgroundImage=
+  `linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),url(${URL.createObjectURL(file)})`;
+}
 function loadAudio(e){
   const file=e.target.files[0]; if(!file)return;
   document.getElementById('audioPlayer').src=URL.createObjectURL(file);
@@ -132,34 +165,43 @@ function loadVideo(e){
   document.getElementById('videoPlayer').src=URL.createObjectURL(file);
   document.getElementById('videoName').innerText=file.name;
 }
+function loadProfile(e){
+  const file=e.target.files[0]; if(!file)return;
+  const img=document.getElementById('profilePhoto');
+  img.src=URL.createObjectURL(file);
+  img.style.display="block";
+}
+function loadStyle(e){
+  [...e.target.files].forEach(file=>{
+    document.getElementById('styleList').innerHTML+=
+    `<div class="item"><img src="${URL.createObjectURL(file)}"></div>`;
+  });
+}
 function loadMerch(e){
   const file=e.target.files[0]; if(!file)return;
   merchImage=URL.createObjectURL(file);
-  alert("Merch photo selected: "+file.name);
+  alert("Merch photo selected");
 }
 function addMerch(){
   const name=document.getElementById('merchName').value;
   const price=document.getElementById('merchPrice').value;
-  if(!merchImage||!name){alert("Upload photo and write merch name");return;}
+  if(!merchImage||!name){alert("Upload photo and write name");return;}
   document.getElementById('merchList').innerHTML+=
   `<div class="item"><img src="${merchImage}"><h3>${name}</h3><div class="price">UGX ${price}</div></div>`;
 }
-function saveText(type){
-  if(type==="lyrics"){
-    const t=document.getElementById('lyricTitle').value;
-    const x=document.getElementById('lyricText').value;
-    localStorage.setItem('lyrics',t+"\n\n"+x);
-    document.getElementById('savedLyrics').innerText=t+"\n\n"+x;
-  }else{
-    const x=document.getElementById('bioText').value;
-    localStorage.setItem('bio',x);
-    document.getElementById('savedBio').innerText=x;
-  }
-  alert("Saved on this phone");
+function saveLyrics(){
+  const text=document.getElementById('lyricTitle').value+"\n\n"+document.getElementById('lyricText').value;
+  localStorage.setItem('lyrics',text);
+  document.getElementById('savedLyrics').innerText=text;
+}
+function saveAbout(){
+  const text=document.getElementById('aboutText').value;
+  localStorage.setItem('about',text);
+  document.getElementById('savedAbout').innerText=text;
 }
 window.onload=function(){
   if(localStorage.getItem('lyrics'))document.getElementById('savedLyrics').innerText=localStorage.getItem('lyrics');
-  if(localStorage.getItem('bio'))document.getElementById('savedBio').innerText=localStorage.getItem('bio');
+  if(localStorage.getItem('about'))document.getElementById('savedAbout').innerText=localStorage.getItem('about');
 }
 </script>
 </body>
