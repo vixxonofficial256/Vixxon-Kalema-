@@ -27,19 +27,20 @@ p{color:#dbeafe;margin-bottom:15px;line-height:1.5}
 input[type=file]{display:none}
 audio,video{width:100%;margin-top:15px;border-radius:15px;background:#000}
 textarea,input[type=text],input[type=number]{width:100%;padding:15px;border-radius:15px;border:1px solid #00cfff;background:#000b33;color:#fff;margin:10px 0;font-size:16px}
-textarea{min-height:200px}
+textarea{min-height:120px}
 .btn{background:#ffd700;color:#000;padding:13px 28px;border-radius:30px;font-weight:900;border:none;display:inline-block;margin:8px 0;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin-top:15px}
 .item{background:#000b33;border:1px solid #00cfff;border-radius:18px;padding:12px;text-align:center}
-.item img{width:100%;height:220px;object-fit:cover;border-radius:12px}
-.price{color:#ffd700;font-weight:900;font-size:20px}
+.item img,.item video{width:100%;height:220px;object-fit:cover;border-radius:12px}
 .profile{width:190px;height:190px;border-radius:50%;object-fit:cover;border:4px solid #ffd700;display:none;margin:18px auto;background:#000}
 .center{text-align:center}
 .saved{white-space:pre-wrap;background:#000b33;border:1px solid #00cfff;border-radius:15px;padding:18px;margin-top:15px;line-height:1.6}
+.cover{width:100%;max-width:300px;height:300px;object-fit:cover;border-radius:18px;border:2px solid #ffd700;display:none;margin:15px auto}
 .bottombar{position:fixed;left:0;right:0;bottom:0;background:#000;border-top:3px solid #ffd700;display:flex;overflow-x:auto;z-index:100}
 .bottombar button{flex:1;min-width:72px;background:none;border:none;color:#fff;text-align:center;padding:9px 2px;font-size:12px;font-weight:900;cursor:pointer}
 .bottombar button span{display:block;font-size:23px}
 .bottombar button.active{background:#ffd700;color:#000}
+.social a{display:inline-block;background:#ffd700;color:#000;padding:10px 16px;border-radius:25px;font-weight:900;margin:6px}
 </style>
 </head>
 <body>
@@ -49,7 +50,7 @@ textarea{min-height:200px}
 <button class="fan">👥 FAN ZONE</button>
 </header>
 
-<!-- HOME PAGE ONLY -->
+<!-- HOME -->
 <section class="page active" id="home">
 <div class="hero" id="hero">
 <div class="welcome">Welcome to my World</div>
@@ -63,10 +64,14 @@ textarea{min-height:200px}
 </div>
 </section>
 
-<!-- AUDIO PAGE ONLY -->
+<!-- AUDIO -->
 <section class="page" id="audio">
 <h2>🎵 Audio</h2>
-<p>Upload and play your audio here only.</p>
+<p>Upload your song and cover art.</p>
+<label class="upload">⬆ UPLOAD COVER ART
+<input type="file" accept="image/*" onchange="loadCover(event)">
+</label>
+<img class="cover" id="coverArt" alt="Cover Art">
 <label class="upload">⬆ UPLOAD AUDIO
 <input type="file" accept="audio/*" onchange="loadAudio(event)">
 </label>
@@ -74,10 +79,10 @@ textarea{min-height:200px}
 <audio id="audioPlayer" controls></audio>
 </section>
 
-<!-- VIDEO PAGE ONLY -->
+<!-- VIDEO -->
 <section class="page" id="video">
 <h2>🎬 Video</h2>
-<p>Upload and watch your video here only.</p>
+<p>Upload your music videos here.</p>
 <label class="upload">⬆ UPLOAD VIDEO
 <input type="file" accept="video/*" onchange="loadVideo(event)">
 </label>
@@ -85,20 +90,19 @@ textarea{min-height:200px}
 <video id="videoPlayer" controls></video>
 </section>
 
-<!-- LYRICS PAGE ONLY -->
+<!-- LYRICS -->
 <section class="page" id="lyrics">
 <h2>📝 Lyrics</h2>
-<p>Write your lyrics here only.</p>
+<p>Write your lyrics here.</p>
 <input type="text" id="lyricTitle" placeholder="Song title">
 <textarea id="lyricText" placeholder="Paste lyrics here..."></textarea>
 <button class="btn" onclick="saveLyrics()">Save Lyrics</button>
 <div class="saved" id="savedLyrics"></div>
 </section>
 
-<!-- ABOUT ME PAGE ONLY -->
+<!-- ABOUT ME -->
 <section class="page center" id="about">
 <h2>👑 About Me</h2>
-<p>Upload your profile photo and write about yourself here only.</p>
 <img class="profile" id="profilePhoto" alt="Vixxon Kalema profile photo">
 <label class="upload">⬆ UPLOAD PROFILE PHOTO
 <input type="file" accept="image/*" onchange="loadProfile(event)">
@@ -106,29 +110,28 @@ textarea{min-height:200px}
 <textarea id="aboutText" placeholder="Write about Vixxon Kalema here..."></textarea>
 <button class="btn" onclick="saveAbout()">Save About Me</button>
 <div class="saved" id="savedAbout"></div>
+
+<h2 style="margin-top:25px">📱 Social Media & Booking</h2>
+<input type="text" id="youtube" placeholder="YouTube link">
+<input type="text" id="tiktok" placeholder="TikTok link">
+<input type="text" id="instagram" placeholder="Instagram link">
+<input type="text" id="facebook" placeholder="Facebook link">
+<input type="text" id="whatsapp" placeholder="WhatsApp booking number">
+<button class="btn" onclick="saveContacts()">Save Contacts</button>
+<div class="saved social" id="savedContacts"></div>
 </section>
 
-<!-- STYLE PAGE ONLY -->
+<!-- STYLE -->
 <section class="page" id="style">
 <h2>📸 Style</h2>
-<p>Upload your style photos here only. You can select many photos.</p>
-<label class="upload">⬆ UPLOAD STYLE PHOTOS
-<input type="file" accept="image/*" multiple onchange="loadStyle(event)">
+<p>Upload your photo moods and short videos.</p>
+<label class="upload">⬆ UPLOAD PHOTO MOODS
+<input type="file" accept="image/*" multiple onchange="loadStylePhotos(event)">
+</label>
+<label class="upload">⬆ UPLOAD SHORT VIDEOS
+<input type="file" accept="video/*" multiple onchange="loadStyleVideos(event)">
 </label>
 <div class="grid" id="styleList"></div>
-</section>
-
-<!-- MERCH PAGE ONLY -->
-<section class="page" id="merch">
-<h2>👕 Merch</h2>
-<p>Upload merch photo, name and price here only.</p>
-<label class="upload">⬆ UPLOAD MERCH PHOTO
-<input type="file" accept="image/*" onchange="loadMerch(event)">
-</label>
-<input type="text" id="merchName" placeholder="Merch name">
-<input type="number" id="merchPrice" placeholder="Price in UGX">
-<button class="btn" onclick="addMerch()">Add Merch</button>
-<div class="grid" id="merchList"></div>
 </section>
 
 <nav class="bottombar">
@@ -138,11 +141,9 @@ textarea{min-height:200px}
 <button onclick="showPage('lyrics',this)"><span>📝</span>Lyrics</button>
 <button onclick="showPage('about',this)"><span>👑</span>About Me</button>
 <button onclick="showPage('style',this)"><span>📸</span>Style</button>
-<button onclick="showPage('merch',this)"><span>👕</span>Merch</button>
 </nav>
 
 <script>
-let merchImage="";
 function showPage(id,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -154,6 +155,12 @@ function loadBackground(e){
   const file=e.target.files[0]; if(!file)return;
   document.getElementById('hero').style.backgroundImage=
   `linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),url(${URL.createObjectURL(file)})`;
+}
+function loadCover(e){
+  const file=e.target.files[0]; if(!file)return;
+  const img=document.getElementById('coverArt');
+  img.src=URL.createObjectURL(file);
+  img.style.display="block";
 }
 function loadAudio(e){
   const file=e.target.files[0]; if(!file)return;
@@ -171,23 +178,17 @@ function loadProfile(e){
   img.src=URL.createObjectURL(file);
   img.style.display="block";
 }
-function loadStyle(e){
+function loadStylePhotos(e){
   [...e.target.files].forEach(file=>{
     document.getElementById('styleList').innerHTML+=
     `<div class="item"><img src="${URL.createObjectURL(file)}"></div>`;
   });
 }
-function loadMerch(e){
-  const file=e.target.files[0]; if(!file)return;
-  merchImage=URL.createObjectURL(file);
-  alert("Merch photo selected");
-}
-function addMerch(){
-  const name=document.getElementById('merchName').value;
-  const price=document.getElementById('merchPrice').value;
-  if(!merchImage||!name){alert("Upload photo and write name");return;}
-  document.getElementById('merchList').innerHTML+=
-  `<div class="item"><img src="${merchImage}"><h3>${name}</h3><div class="price">UGX ${price}</div></div>`;
+function loadStyleVideos(e){
+  [...e.target.files].forEach(file=>{
+    document.getElementById('styleList').innerHTML+=
+    `<div class="item"><video src="${URL.createObjectURL(file)}" controls></video></div>`;
+  });
 }
 function saveLyrics(){
   const text=document.getElementById('lyricTitle').value+"\n\n"+document.getElementById('lyricText').value;
@@ -199,9 +200,24 @@ function saveAbout(){
   localStorage.setItem('about',text);
   document.getElementById('savedAbout').innerText=text;
 }
+function saveContacts(){
+  const yt=document.getElementById('youtube').value;
+  const tk=document.getElementById('tiktok').value;
+  const ig=document.getElementById('instagram').value;
+  const fb=document.getElementById('facebook').value;
+  const wa=document.getElementById('whatsapp').value;
+  const html=`<a href="${yt}" target="_blank">YouTube</a>
+<a href="${tk}" target="_blank">TikTok</a>
+<a href="${ig}" target="_blank">Instagram</a>
+<a href="${fb}" target="_blank">Facebook</a>
+<a href="https://wa.me/${wa}" target="_blank">WhatsApp: ${wa}</a>`;
+  localStorage.setItem('contacts',html);
+  document.getElementById('savedContacts').innerHTML=html;
+}
 window.onload=function(){
   if(localStorage.getItem('lyrics'))document.getElementById('savedLyrics').innerText=localStorage.getItem('lyrics');
   if(localStorage.getItem('about'))document.getElementById('savedAbout').innerText=localStorage.getItem('about');
+  if(localStorage.getItem('contacts'))document.getElementById('savedContacts').innerHTML=localStorage.getItem('contacts');
 }
 </script>
 </body>
