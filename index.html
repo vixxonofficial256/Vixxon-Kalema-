@@ -26,12 +26,15 @@ p{color:#dbeafe;margin-bottom:15px;line-height:1.5}
 .hero .upload{background:rgba(0,0,0,.65);max-width:420px}
 input[type=file]{display:none}
 audio,video{width:100%;margin-top:15px;border-radius:15px;background:#000}
-textarea,input[type=text],input[type=number]{width:100%;padding:15px;border-radius:15px;border:1px solid #00cfff;background:#000b33;color:#fff;margin:10px 0;font-size:16px}
+textarea,input[type=text]{width:100%;padding:15px;border-radius:15px;border:1px solid #00cfff;background:#000b33;color:#fff;margin:10px 0;font-size:16px}
 textarea{min-height:120px}
-.btn{background:#ffd700;color:#000;padding:13px 28px;border-radius:30px;font-weight:900;border:none;display:inline-block;margin:8px 0;cursor:pointer}
+.btn{background:#ffd700;color:#000;padding:14px 28px;border-radius:30px;font-weight:900;border:none;display:block;width:100%;margin:12px 0;cursor:pointer;font-size:17px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin-top:15px}
 .item{background:#000b33;border:1px solid #00cfff;border-radius:18px;padding:12px;text-align:center}
 .item img,.item video{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.song{background:#000b33;border:2px solid #ffd700;border-radius:20px;padding:16px;margin:20px 0;text-align:center}
+.song img{width:100%;max-width:340px;height:340px;object-fit:cover;border-radius:18px}
+.song h3{color:#ffd700;font-size:25px;margin:14px 0 4px}
 .profile{width:190px;height:190px;border-radius:50%;object-fit:cover;border:4px solid #ffd700;display:none;margin:18px auto;background:#000}
 .center{text-align:center}
 .saved{white-space:pre-wrap;background:#000b33;border:1px solid #00cfff;border-radius:15px;padding:18px;margin-top:15px;line-height:1.6}
@@ -41,7 +44,8 @@ textarea{min-height:120px}
 .bottombar button span{display:block;font-size:23px}
 .bottombar button.active{background:#ffd700;color:#000}
 .social a{display:inline-block;background:#ffd700;color:#000;padding:10px 16px;border-radius:25px;font-weight:900;margin:6px}
-#displayVideoTitle,#displayAudioTitle{color:#ffd700;text-align:center;margin-top:18px;font-size:24px}
+#displayVideoTitle{color:#ffd700;text-align:center;margin-top:18px;font-size:24px}
+.selected{color:#ffd700;font-weight:900;text-align:center}
 </style>
 </head>
 <body>
@@ -66,23 +70,24 @@ textarea{min-height:120px}
 
 <section class="page" id="audio">
 <h2>🎵 Audio</h2>
-<p>Write the song title first, then upload cover art and audio for fans to see.</p>
-<input type="text" id="audioTitle" placeholder="Write song title, example: Bugiri To The World">
+<p>For each song: write title, upload its cover art, upload its audio, then tap ADD SONG.</p>
+<input type="text" id="audioTitle" placeholder="Write song title">
 <label class="upload">⬆ UPLOAD COVER ART
-<input type="file" accept="image/*" onchange="loadCover(event)">
+<input type="file" accept="image/*" onchange="selectCover(event)">
 </label>
-<img class="cover" id="coverArt" alt="Cover Art">
+<img class="cover" id="coverPreview" alt="Cover Art">
 <label class="upload">⬆ UPLOAD AUDIO
-<input type="file" accept="audio/*" onchange="loadAudio(event)">
+<input type="file" accept="audio/*" onchange="selectAudio(event)">
 </label>
-<h3 id="displayAudioTitle"></h3>
-<audio id="audioPlayer" controls></audio>
+<div class="selected" id="selectedAudio"></div>
+<button class="btn" onclick="addSong()">➕ ADD SONG</button>
+<div id="songList"></div>
 </section>
 
 <section class="page" id="video">
 <h2>🎬 Video</h2>
-<p>Write the song title first, then upload the video for fans to see.</p>
-<input type="text" id="videoTitle" placeholder="Write video title, example: Bugiri To The World - Official Video">
+<p>Write the song title first, then upload the video.</p>
+<input type="text" id="videoTitle" placeholder="Write video title">
 <label class="upload">⬆ UPLOAD VIDEO
 <input type="file" accept="video/*" onchange="loadVideo(event)">
 </label>
@@ -92,7 +97,6 @@ textarea{min-height:120px}
 
 <section class="page" id="lyrics">
 <h2>📝 Lyrics</h2>
-<p>Write your lyrics here.</p>
 <input type="text" id="lyricTitle" placeholder="Song title">
 <textarea id="lyricText" placeholder="Paste lyrics here..."></textarea>
 <button class="btn" onclick="saveLyrics()">Save Lyrics</button>
@@ -101,7 +105,7 @@ textarea{min-height:120px}
 
 <section class="page center" id="about">
 <h2>👑 About Me</h2>
-<img class="profile" id="profilePhoto" alt="Vixxon Kalema profile photo">
+<img class="profile" id="profilePhoto" alt="Profile">
 <label class="upload">⬆ UPLOAD PROFILE PHOTO
 <input type="file" accept="image/*" onchange="loadProfile(event)">
 </label>
@@ -140,84 +144,81 @@ textarea{min-height:120px}
 </nav>
 
 <script>
+let coverURL="", audioURL="", audioFileName="";
 function showPage(id,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.querySelectorAll('.bottombar button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  window.scrollTo(0,0);
+  btn.classList.add('active'); window.scrollTo(0,0);
 }
 function loadBackground(e){
-  const file=e.target.files[0]; if(!file)return;
-  document.getElementById('hero').style.backgroundImage=
-  `linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),url(${URL.createObjectURL(file)})`;
+  const f=e.target.files[0]; if(!f)return;
+  document.getElementById('hero').style.backgroundImage=`linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),url(${URL.createObjectURL(f)})`;
 }
-function loadCover(e){
-  const file=e.target.files[0]; if(!file)return;
-  const img=document.getElementById('coverArt');
-  img.src=URL.createObjectURL(file);
-  img.style.display="block";
-  const title=document.getElementById('audioTitle').value;
-  if(title)document.getElementById('displayAudioTitle').innerText=title;
+function selectCover(e){
+  const f=e.target.files[0]; if(!f)return;
+  coverURL=URL.createObjectURL(f);
+  const img=document.getElementById('coverPreview');
+  img.src=coverURL; img.style.display="block";
 }
-function loadAudio(e){
-  const file=e.target.files[0]; if(!file)return;
-  const title=document.getElementById('audioTitle').value;
-  document.getElementById('displayAudioTitle').innerText=title ? title : file.name;
-  document.getElementById('audioPlayer').src=URL.createObjectURL(file);
+function selectAudio(e){
+  const f=e.target.files[0]; if(!f)return;
+  audioURL=URL.createObjectURL(f); audioFileName=f.name;
+  document.getElementById('selectedAudio').innerText="Selected: "+f.name;
+}
+function addSong(){
+  const title=document.getElementById('audioTitle').value.trim() || audioFileName;
+  if(!audioURL){alert("Upload audio first");return;}
+  if(!coverURL){alert("Upload cover art first");return;}
+  if(!title){alert("Write song title first");return;}
+  document.getElementById('songList').innerHTML+=
+  `<div class="song"><img src="${coverURL}"><h3>${title}</h3><p>Vixxon Kalema</p><audio controls src="${audioURL}"></audio></div>`;
+  document.getElementById('audioTitle').value="";
+  document.getElementById('selectedAudio').innerText="";
+  document.getElementById('coverPreview').style.display="none";
+  coverURL=""; audioURL=""; audioFileName="";
+  alert("Song added. Add another song now.");
 }
 function loadVideo(e){
-  const file=e.target.files[0]; if(!file)return;
-  const title=document.getElementById('videoTitle').value;
-  document.getElementById('displayVideoTitle').innerText=title ? title : file.name;
-  document.getElementById('videoPlayer').src=URL.createObjectURL(file);
+  const f=e.target.files[0]; if(!f)return;
+  const t=document.getElementById('videoTitle').value;
+  document.getElementById('displayVideoTitle').innerText=t?t:f.name;
+  document.getElementById('videoPlayer').src=URL.createObjectURL(f);
 }
 function loadProfile(e){
-  const file=e.target.files[0]; if(!file)return;
+  const f=e.target.files[0]; if(!f)return;
   const img=document.getElementById('profilePhoto');
-  img.src=URL.createObjectURL(file);
-  img.style.display="block";
+  img.src=URL.createObjectURL(f); img.style.display="block";
 }
 function loadStylePhotos(e){
-  [...e.target.files].forEach(file=>{
-    document.getElementById('styleList').innerHTML+=
-    `<div class="item"><img src="${URL.createObjectURL(file)}"></div>`;
+  [...e.target.files].forEach(f=>{
+    document.getElementById('styleList').innerHTML+=`<div class="item"><img src="${URL.createObjectURL(f)}"></div>`;
   });
 }
 function loadStyleVideos(e){
-  [...e.target.files].forEach(file=>{
-    document.getElementById('styleList').innerHTML+=
-    `<div class="item"><video src="${URL.createObjectURL(file)}" controls></video></div>`;
+  [...e.target.files].forEach(f=>{
+    document.getElementById('styleList').innerHTML+=`<div class="item"><video src="${URL.createObjectURL(f)}" controls></video></div>`;
   });
 }
 function saveLyrics(){
-  const text=document.getElementById('lyricTitle').value+"\n\n"+document.getElementById('lyricText').value;
-  localStorage.setItem('lyrics',text);
-  document.getElementById('savedLyrics').innerText=text;
+  const t=document.getElementById('lyricTitle').value+"\n\n"+document.getElementById('lyricText').value;
+  localStorage.setItem('lyrics',t);
+  document.getElementById('savedLyrics').innerText=t;
 }
 function saveAbout(){
-  const text=document.getElementById('aboutText').value;
-  localStorage.setItem('about',text);
-  document.getElementById('savedAbout').innerText=text;
+  const t=document.getElementById('aboutText').value;
+  localStorage.setItem('about',t);
+  document.getElementById('savedAbout').innerText=t;
 }
 function saveContacts(){
-  const yt=document.getElementById('youtube').value;
-  const tk=document.getElementById('tiktok').value;
-  const ig=document.getElementById('instagram').value;
-  const fb=document.getElementById('facebook').value;
-  const wa=document.getElementById('whatsapp').value;
-  const html=`<a href="${yt}" target="_blank">YouTube</a>
-<a href="${tk}" target="_blank">TikTok</a>
-<a href="${ig}" target="_blank">Instagram</a>
-<a href="${fb}" target="_blank">Facebook</a>
-<a href="https://wa.me/${wa}" target="_blank">WhatsApp: ${wa}</a>`;
+  const html=`<a href="${youtube.value}" target="_blank">YouTube</a><a href="${tiktok.value}" target="_blank">TikTok</a><a href="${instagram.value}" target="_blank">Instagram</a><a href="${facebook.value}" target="_blank">Facebook</a><a href="https://wa.me/${whatsapp.value}" target="_blank">WhatsApp: ${whatsapp.value}</a>`;
   localStorage.setItem('contacts',html);
   document.getElementById('savedContacts').innerHTML=html;
 }
 window.onload=function(){
-  if(localStorage.getItem('lyrics'))document.getElementById('savedLyrics').innerText=localStorage.getItem('lyrics');
-  if(localStorage.getItem('about'))document.getElementById('savedAbout').innerText=localStorage.getItem('about');
-  if(localStorage.getItem('contacts'))document.getElementById('savedContacts').innerHTML=localStorage.getItem('contacts');
+  if(localStorage.getItem('lyrics'))savedLyrics.innerText=localStorage.getItem('lyrics');
+  if(localStorage.getItem('about'))savedAbout.innerText=localStorage.getItem('about');
+  if(localStorage.getItem('contacts'))savedContacts.innerHTML=localStorage.getItem('contacts');
 }
 </script>
 </body>
