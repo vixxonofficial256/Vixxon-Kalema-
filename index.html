@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vixxon Kalema - Music Beyond Borders</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#001a4d;color:#fff;overflow-x:hidden}
+a{color:#fff;text-decoration:none}
+.top{background:#000;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-bottom:3px solid #ffd700;position:sticky;top:0;z-index:99}
+.logo{display:flex;align-items:center;gap:10px;color:#ffd700;font-weight:900;line-height:1}
+.logo img{width:55px;height:55px;border-radius:50%;border:2px solid #ffd700;object-fit:cover}
+.logo small{color:#fff;letter-spacing:2px;font-size:10px}
+.menu a{margin:0 9px;font-weight:800;font-size:14px}
+.menu a:first-child{color:#ffd700;border-bottom:3px solid #ffd700;padding-bottom:5px}
+.fan{background:#ffd700;color:#000;padding:12px 22px;border-radius:25px;font-weight:900}
+.hero{background:radial-gradient(circle at 50% 30%,#00a2ff,#0033aa 45%,#000b33 100%);display:grid;grid-template-columns:28% 42% 30%;gap:0;padding:18px 18px 8px;min-height:560px}
+.left{position:relative}
+.left img{width:100%;height:540px;object-fit:cover;object-position:top;border-radius:18px;border:2px solid #ffd700}
+.badge{position:absolute;bottom:25px;left:15px;background:rgba(0,0,0,.75);border:1px solid #ffd700;border-radius:15px;padding:12px}
+.badge b{color:#ffd700}
+.center{text-align:center;padding:25px 18px;position:relative}
+.welcome{font-family:cursive;font-size:34px;color:#fff;text-shadow:2px 2px #000}
+h1{font-size:88px;line-height:.9;color:#ffd700;text-shadow:4px 4px 0 #000,-2px -2px 0 #7a5200;letter-spacing:2px;font-weight:1000}
+.sub{letter-spacing:4px;font-weight:900;margin:12px 0}
+.ribbon{background:#ffd700;color:#000;font-weight:1000;font-size:26px;padding:10px;transform:rotate(-2deg);box-shadow:0 5px 15px #000;margin:18px auto;max-width:520px}
+.tag{font-family:cursive;font-size:28px;margin:15px}
+.btns a{display:inline-block;margin:8px;padding:14px 28px;border-radius:30px;font-weight:900}
+.gold{background:#ffd700;color:#000}
+.outline{border:2px solid #00cfff;color:#fff;background:rgba(0,0,0,.4)}
+.social{margin-top:22px;font-size:14px}
+.social span{background:rgba(0,0,0,.6);border:1px solid #ffd700;border-radius:50%;padding:10px;margin:4px;display:inline-block}
+.right{background:rgba(0,0,0,.55);border:1px solid #ffd700;border-radius:20px;padding:18px;height:fit-content}
+.right h2{color:#ffd700;font-size:20px;margin-bottom:15px}
+.releases{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center}
+.releases img{width:100%;height:150px;object-fit:cover;border-radius:12px;border:1px solid #fff}
+.releases b{font-size:14px;display:block;margin-top:8px}
+.releases small{color:#ddd}
+.play{width:42px;height:42px;border-radius:50%;background:#ffd700;color:#000;border:none;font-size:20px;margin-top:8px;cursor:pointer}
+.player{margin:10px 18px;background:linear-gradient(90deg,#000,#002b80,#000);border:1px solid #ffd700;border-radius:40px;padding:14px 25px;display:flex;align-items:center;gap:20px}
+.player img{width:60px;height:60px;border-radius:10px;object-fit:cover}
+.player audio{flex:1}
+.heart{color:#ffd700;font-size:28px}
+.bottom{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:18px}
+.card{background:linear-gradient(#003399,#000b33);border:1px solid #00cfff;border-radius:18px;overflow:hidden;text-align:center;padding-bottom:18px}
+.card img{width:100%;height:150px;object-fit:cover}
+.card h3{margin:14px 0 5px;font-size:20px}
+.card p{color:#dbeafe;font-size:14px}
+.card a{display:inline-block;margin-top:14px;background:#ffd700;color:#000;font-weight:900;padding:9px 28px;border-radius:25px}
+footer{background:#000;text-align:center;padding:22px;color:#ffd700;font-weight:900;border-top:3px solid #ffd700}
+@media(max-width:1000px){
+.menu{display:none}
+.hero{grid-template-columns:1fr}
+.left img{height:450px}
+h1{font-size:58px}
+.bottom{grid-template-columns:1fr 1fr}
+.player{flex-direction:column;border-radius:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="logo">
+<!-- UPLOAD LOGO PHOTO AS: images/logo.jpg -->
+<img src="images/logo.jpg" alt="Vixxon Kalema">
+<div>👑 VIXXON KALEMA<br><small>MUSIC BEYOND BORDERS</small></div>
+</div>
+
+<nav class="menu">
+<a href="#home">HOME</a>
+<a href="#music">MUSIC</a>
+<a href="#videos">VIDEOS</a>
+<a href="#lyrics">LYRICS</a>
+<a href="#gallery">GALLERY</a>
+<a href="#about">ABOUT</a>
+<a href="#bookings">BOOKINGS</a>
+<a href="#contact">CONTACT</a>
+</nav>
+
+<!-- REPLACE # WITH YOUR WHATSAPP OR FAN LINK -->
+<a class="fan" href="#">👥 FAN ZONE</a>
+</header>
+
+<section class="hero" id="home">
+
+<div class="left">
+<!-- UPLOAD YOUR MAIN PHOTO AS: images/hero.jpg -->
+<img src="images/hero.jpg" alt="Vixxon Kalema">
+<div class="badge">🎤 <b>Live Performance</b><br>Feel The Energy</div>
+</div>
+
+<div class="center">
+<div class="welcome">Welcome to my World</div>
+<h1>VIXXON<br>KALEMA</h1>
+<div class="sub">SINGER • SONGWRITER • BEAT MAKER</div>
+<div class="ribbon">MUSIC BEYOND BORDERS</div>
+<div class="tag">~ Bugiri to the World ~</div>
+
+<div class="btns">
+<a class="gold" href="#music">▶ Listen Now</a>
+<a class="outline" href="#bookings">📅 Book Me</a>
+</div>
+
+<div class="social">
+<!-- REPLACE # WITH YOUR REAL LINKS -->
+<a href="#"><span>▶ YouTube</span></a>
+<a href="#"><span>♪ TikTok</span></a>
+<a href="#"><span>f Facebook</span></a>
+<a href="#"><span>◎ Instagram</span></a>
+<a href="#"><span>✆ WhatsApp</span></a>
+</div>
+</div>
+
+<aside class="right" id="music">
+<h2>🎵 LATEST RELEASES</h2>
+<div class="releases">
+
+<div>
+<!-- UPLOAD COVER AS: images/dec-moves.jpg -->
+<img src="images/dec-moves.jpg" alt="Dec Moves">
+<b>Dec Moves</b><small>Vixxon Kalema</small><br>
+<button class="play" onclick="playSong('audio/dec-moves.mp3','Dec Moves','images/dec-moves.jpg')">▶</button>
+</div>
+
+<div>
+<!-- UPLOAD COVER AS: images/bugiri-to-the-world.jpg -->
+<img src="images/bugiri-to-the-world.jpg" alt="Bugiri to the World">
+<b>Bugiri to the World</b><small>Vixxon Kalema</small><br>
+<button class="play" onclick="playSong('audio/bugiri-to-the-world.mp3','Bugiri to the World','images/bugiri-to-the-world.jpg')">▶</button>
+</div>
+
+<div>
+<!-- UPLOAD COVER AS: images/i-love-you-baby.jpg -->
+<img src="images/i-love-you-baby.jpg" alt="I Love You Baby">
+<b>I Love You Baby</b><small>Vixxon Kalema</small><br>
+<button class="play" onclick="playSong('audio/i-love-you-baby.mp3','I Love You Baby','images/i-love-you-baby.jpg')">▶</button>
+</div>
+
+</div>
+</aside>
+</section>
+
+<div class="player">
+<!-- THIS IMAGE CHANGES WHEN YOU PRESS PLAY -->
+<img id="playerImg" src="images/dec-moves.jpg" alt="Now Playing">
+<div><b id="playerTitle">Dec Moves</b><br><small>Vixxon Kalema</small></div>
+<!-- UPLOAD SONGS IN audio FOLDER -->
+<audio id="audioPlayer" controls src="audio/dec-moves.mp3"></audio>
+<div class="heart">♡</div>
+</div>
+
+<section class="bottom">
+
+<div class="card" id="videos">
+<!-- UPLOAD AS: images/videos.jpg -->
+<img src="images/videos.jpg" alt="Music Videos">
+<h3>Music Videos</h3><p>Watch My Videos</p>
+<!-- REPLACE # WITH YOUTUBE LINK -->
+<a href="#">Go →</a>
+</div>
+
+<div class="card" id="lyrics">
+<!-- UPLOAD AS: images/lyrics.jpg -->
+<img src="images/lyrics.jpg" alt="Song Lyrics">
+<h3>Song Lyrics</h3><p>Read Lyrics</p>
+<!-- REPLACE # WITH GENIUS LINK -->
+<a href="#">Go →</a>
+</div>
+
+<div class="card" id="gallery">
+<!-- UPLOAD AS: images/gallery.jpg -->
+<img src="images/gallery.jpg" alt="Gallery">
+<h3>Gallery</h3><p>My Photos</p>
+<a href="images/gallery.jpg">Go →</a>
+</div>
+
+<div class="card" id="bookings">
+<!-- UPLOAD AS: images/bookings.jpg -->
+<img src="images/bookings.jpg" alt="Bookings">
+<h3>Bookings</h3><p>Book Me Today</p>
+<!-- REPLACE # WITH WHATSAPP LINK -->
+<a href="#">Go →</a>
+</div>
+
+<div class="card" id="about">
+<!-- UPLOAD AS: images/about.jpg -->
+<img src="images/about.jpg" alt="About Vixxon Kalema">
+<h3>About Vixxon Kalema</h3>
+<p>An upcoming artist bringing music, creativity and inspiration from Bugiri to the world.</p>
+<a href="#contact">Learn More →</a>
+</div>
+
+</section>
+
+<footer id="contact">👑 VIXXON KALEMA - MUSIC BEYOND BORDERS - BUGIRI TO THE WORLD</footer>
+
+<script>
+function playSong(file,title,img){
+  const player=document.getElementById('audioPlayer');
+  player.src=file;
+  document.getElementById('playerTitle').innerText=title;
+  document.getElementById('playerImg').src=img;
+  player.play();
+}
+</script>
+
+</body>
+</html>
